@@ -11,6 +11,7 @@ export default function LoginForm() {
   const [error, setError] = useState("");
   const router = useRouter();
 
+  // Connecte l'utilisateur, puis le redirige vers le dashboard
   async function handleSubmit(event) {
     event.preventDefault();
     setError("");
@@ -26,6 +27,7 @@ export default function LoginForm() {
 
   return (
     <form onSubmit={handleSubmit}>
+      {/* type="text" : l'API attend un nom d'utilisateur, pas un email */}
       <label htmlFor="username">Adresse email</label>
       <input type="text" id="username" name="username" value={username} onChange={(e) => setUsername(e.target.value)} />
 

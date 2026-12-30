@@ -1,3 +1,4 @@
+// Réponse simulée de /api/user-info
 export const userInfoMock = {
   profile: {
     firstName: "Sophie",
@@ -15,6 +16,7 @@ export const userInfoMock = {
   },
 };
 
+// Réponse simulée de /api/user-activity
 export const userActivityMock = [
   {
     date: "2025-01-04",
