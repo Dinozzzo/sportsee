@@ -1,12 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { login } from "@/services/api";
+import { saveToken } from "@/services/auth";
 
 export default function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const router = useRouter();
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -14,7 +17,8 @@ export default function LoginForm() {
 
     try {
       const loginInfo = await login(username, password);
-      console.log(loginInfo);
+      saveToken(loginInfo.token);
+      router.push("/dashboard");
     } catch (err) {
       setError(err.message);
     }
