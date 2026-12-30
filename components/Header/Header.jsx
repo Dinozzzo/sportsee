@@ -1,6 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { removeToken } from "@/services/auth";
 
 export default function Header() {
+  const router = useRouter();
+
+  function disconnect() {
+    removeToken();
+    router.push("/login");
+  }
+
   return (
     <header>
       <Link href="/">SportSee</Link>
@@ -8,7 +19,8 @@ export default function Header() {
         <Link href="/dashboard">Dashboard</Link>
         <Link href="/">Coach AI</Link>
         <Link href="/profile">Mon profil</Link>
-        <button>Se déconnecter</button>
+
+        <button onClick={disconnect}>Se déconnecter</button>
       </nav>
     </header>
   );
