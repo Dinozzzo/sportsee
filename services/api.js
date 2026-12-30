@@ -6,7 +6,7 @@ export async function login(username, password) {
   });
 
   if (!response.ok) {
-    throw new Error("Impossible de se connecter");
+    throw new Error("Impossible de se connecter.");
   }
 
   return response.json();

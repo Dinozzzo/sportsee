@@ -6,11 +6,18 @@ import { login } from "@/services/api";
 export default function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const loginInfo = await login(username, password);
-    console.log(loginInfo);
+    setError("");
+
+    try {
+      const loginInfo = await login(username, password);
+      console.log(loginInfo);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   return (
@@ -21,6 +28,7 @@ export default function LoginForm() {
       <label htmlFor="password">Mot de passe</label>
       <input type="password" id="password" name="password" value={password} onChange={(e) => setPassword(e.target.value)} />
 
+      {error && <p role="alert">{error}</p>}
       <button type="submit">Se connecter</button>
     </form>
   );
