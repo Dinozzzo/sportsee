@@ -1,14 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { login } from "@/services/api";
 
 export default function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    console.log(username, password);
+    const loginInfo = await login(username, password);
+    console.log(loginInfo);
   }
 
   return (
