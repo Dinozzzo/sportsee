@@ -7,7 +7,7 @@ import { removeToken } from "@/services/auth";
 export default function Header() {
   const router = useRouter();
 
-  function disconnect() {
+  function logOut() {
     removeToken();
     router.push("/login");
   }
@@ -20,7 +20,7 @@ export default function Header() {
         <Link href="/">Coach AI</Link>
         <Link href="/profile">Mon profil</Link>
 
-        <button onClick={disconnect}>Se déconnecter</button>
+        <button onClick={logOut}>Se déconnecter</button>
       </nav>
     </header>
   );
